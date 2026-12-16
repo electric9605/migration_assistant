@@ -1,0 +1,16 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+actor "Иностранный гражданин" as U
+participant ": Migration Assistant" as S
+U -> S : getQuestionnaire()
+S --> U : текущая анкета или отсутствие анкеты
+loop до успешного сохранения или прекращения заполнения
+ U -> S : saveQuestionnaire(data)
+ alt данные корректны
+  S --> U : подтверждение сохранения
+ else данные некорректны
+  S --> U : ошибки заполнения
+ end
+end
+@enduml

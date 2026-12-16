@@ -1,0 +1,29 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.7", splines=polyline];
+node [shape=plain,fontname="DejaVu Sans",fontsize=10];
+edge [fontname="DejaVu Sans",fontsize=9,color="#526175"];
+MigrationController [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#526175"><TR><TD BGCOLOR="#e4edf5"><B>MigrationController</B></TD></TR><TR><TD ALIGN="LEFT">+ getQuestionnaire(): QuestionnaireData [0..1]<BR ALIGN="LEFT"/>+ saveQuestionnaire(data: QuestionnaireData): SaveResult<BR ALIGN="LEFT"/>+ generateRoadmap(): Roadmap</TD></TR></TABLE>>];
+Citizen [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#526175"><TR><TD BGCOLOR="#e4edf5"><B>Citizen</B></TD></TR><TR><TD ALIGN="LEFT">+ getQuestionnaire(): Questionnaire [0..1]<BR ALIGN="LEFT"/>+ saveQuestionnaire(data: QuestionnaireData): void<BR ALIGN="LEFT"/>- attachQuestionnaire(q: Questionnaire): void</TD></TR></TABLE>>];
+Questionnaire [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#526175"><TR><TD BGCOLOR="#e4edf5"><B>Questionnaire</B></TD></TR><TR><TD ALIGN="LEFT">- hasPermit: Boolean<BR ALIGN="LEFT"/>- residenceMonths: Integer [0..1]<BR ALIGN="LEFT"/>- applicationGround: String [0..1]<BR ALIGN="LEFT"/>- groundDate: Date [0..1]<BR ALIGN="LEFT"/>- documentsReadyDate: Date [0..1]<BR ALIGN="LEFT"/>- permitIssueDate: Date [0..1]</TD></TR><TR><TD ALIGN="LEFT">+ create(data: QuestionnaireData)<BR ALIGN="LEFT"/>+ getData(): QuestionnaireData<BR ALIGN="LEFT"/>+ updateIfChanged(data: QuestionnaireData): void<BR ALIGN="LEFT"/>- applyData(data: QuestionnaireData): void<BR ALIGN="LEFT"/>- detachRoadmap(): void<BR ALIGN="LEFT"/>+ replaceRoadmap(newRoadmap: Roadmap): void<BR ALIGN="LEFT"/>- removeOldRoadmapAndItems(): void<BR ALIGN="LEFT"/>- attachRoadmap(newRoadmap: Roadmap): void</TD></TR></TABLE>>];
+QuestionnaireValidator [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#526175"><TR><TD BGCOLOR="#e4edf5"><B>QuestionnaireValidator</B></TD></TR><TR><TD ALIGN="LEFT">+ validateAndNormalize(data: QuestionnaireData): ValidationResult</TD></TR></TABLE>>];
+RoadmapBuilder [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#526175"><TR><TD BGCOLOR="#e4edf5"><B>RoadmapBuilder</B></TD></TR><TR><TD ALIGN="LEFT">+ build(data: QuestionnaireData): Roadmap</TD></TR></TABLE>>];
+RuleCatalog [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#526175"><TR><TD BGCOLOR="#e4edf5"><B>RuleCatalog</B></TD></TR><TR><TD ALIGN="LEFT">+ getRules(): RoadmapRule [*]</TD></TR></TABLE>>];
+RoadmapRule [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#526175"><TR><TD BGCOLOR="#e4edf5"><B>RoadmapRule</B></TD></TR><TR><TD ALIGN="LEFT">- number: String<BR ALIGN="LEFT"/>- condition: String<BR ALIGN="LEFT"/>- action: String<BR ALIGN="LEFT"/>- days: Integer<BR ALIGN="LEFT"/>- dayType: DayType<BR ALIGN="LEFT"/>- referenceEvent: String</TD></TR><TR><TD ALIGN="LEFT">+ matches(data: QuestionnaireData): Boolean</TD></TR></TABLE>>];
+DeadlineCalculator [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#526175"><TR><TD BGCOLOR="#e4edf5"><B>DeadlineCalculator</B></TD></TR><TR><TD ALIGN="LEFT">+ calculate(rule: RoadmapRule, data: QuestionnaireData): DeadlineResult</TD></TR></TABLE>>];
+Roadmap [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#526175"><TR><TD BGCOLOR="#e4edf5"><B>Roadmap</B></TD></TR><TR><TD ALIGN="LEFT">- creationDate: Date</TD></TR><TR><TD ALIGN="LEFT">+ create(currentDate: Date)<BR ALIGN="LEFT"/>+ addItem(rule: RoadmapRule, dates: DeadlineResult, explanation: String): void<BR ALIGN="LEFT"/>+ clearItems(): void</TD></TR></TABLE>>];
+RoadmapItem [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#526175"><TR><TD BGCOLOR="#e4edf5"><B>RoadmapItem</B></TD></TR><TR><TD ALIGN="LEFT">- position: Integer<BR ALIGN="LEFT"/>- referenceDate: Date [0..1]<BR ALIGN="LEFT"/>- dueDate: Date [0..1]<BR ALIGN="LEFT"/>- explanation: String [0..1]</TD></TR><TR><TD ALIGN="LEFT">+ create(position: Integer, rule: RoadmapRule, dates: DeadlineResult, explanation: String)</TD></TR></TABLE>>];
+Citizen -> Questionnaire [dir=both,arrowtail=diamond,arrowhead=none,taillabel="1",headlabel="0..1"];
+Questionnaire -> Roadmap [dir=both,arrowtail=diamond,arrowhead=none,taillabel="1",headlabel="0..1"];
+Roadmap -> RoadmapItem [dir=both,arrowtail=diamond,arrowhead=none,taillabel="1",headlabel="0..*"];
+RoadmapItem -> RoadmapRule [arrowhead=open,taillabel="0..*",headlabel="1"];
+MigrationController -> Citizen [style=dashed,arrowhead=open];
+MigrationController -> Questionnaire [style=dashed,arrowhead=open];
+MigrationController -> QuestionnaireValidator [style=dashed,arrowhead=open];
+MigrationController -> RoadmapBuilder [style=dashed,arrowhead=open];
+RoadmapBuilder -> RuleCatalog [style=dashed,arrowhead=open];
+RoadmapBuilder -> RoadmapRule [style=dashed,arrowhead=open];
+RoadmapBuilder -> DeadlineCalculator [style=dashed,arrowhead=open];
+RoadmapBuilder -> Roadmap [style=dashed,arrowhead=open];
+RuleCatalog -> RoadmapRule [arrowhead=open,taillabel="1",headlabel="3"];
+DeadlineCalculator -> RoadmapRule [style=dashed,arrowhead=open];
+}

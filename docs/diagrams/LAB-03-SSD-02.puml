@@ -1,0 +1,19 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+actor "Иностранный гражданин" as U
+participant ": Migration Assistant" as S
+U -> S : generateRoadmap()
+alt ВНЖ отсутствует, срок > 36 месяцев
+ S --> U : карта с пунктами 11.1 и 11.2
+else ВНЖ имеется
+ S --> U : карта с пунктом 11.3
+else ВНЖ отсутствует, срок <= 36 месяцев
+ S --> U : пустая карта и сообщение
+end
+note over U,S
+  В непустой карте при невозможности расчёта
+  точной даты возвращается относительный срок
+  и пояснение в составе того же ответа.
+end note
+@enduml

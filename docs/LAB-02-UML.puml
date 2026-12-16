@@ -1,0 +1,48 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName SansSerif
+skinparam shadowing false
+skinparam classBackgroundColor #F6F9FC
+skinparam classBorderColor #526175
+skinparam arrowColor #526175
+skinparam ranksep 55
+hide circle
+hide methods
+hide empty members
+
+class "Иностранный гражданин" as Citizen
+
+class "Анкета" as Questionnaire {
+  Наличие ВНЖ
+  Планируемый срок проживания в месяцах
+  Основание обращения
+  Дата возникновения основания
+  Дата готовности документов
+  Дата выдачи ВНЖ
+}
+
+class "Дорожная карта" as Roadmap {
+  Дата формирования
+}
+
+class "Пункт карты" as Item {
+  Порядковый номер
+  Опорная дата
+  Крайняя дата
+  Пояснение
+}
+
+class "Правило формирования" as Rule {
+  Номер исходного пункта
+  Условие включения
+  Описание действия
+  Количество дней
+  Тип дней
+  Опорное событие
+}
+
+Citizen "1" -- "0..1" Questionnaire
+Questionnaire "1" -- "0..1" Roadmap
+Roadmap "1" -- "0..*" Item
+Rule "1" -- "0..*" Item
+@enduml

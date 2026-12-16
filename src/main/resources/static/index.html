@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Миграционный помощник</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Миграционный помощник</h1>
+    <p class="intro">Сервис помогает определить порядок действий для получения вида на жительство и рассчитать сроки их выполнения. Если у вас уже есть ВНЖ, вы можете узнать срок ежегодного подтверждения проживания.</p>
+
+    <section aria-labelledby="form-title">
+      <h2 id="form-title">Анкета</h2>
+      <form id="questionnaire" novalidate autocomplete="off">
+        <fieldset id="fields" disabled>
+          <legend>У вас есть вид на жительство?</legend>
+          <div class="choices">
+            <label><input type="radio" name="permit" value="yes" required> Да</label>
+            <label><input type="radio" name="permit" value="no" required> Нет</label>
+          </div>
+
+          <div id="application" hidden>
+            <fieldset>
+              <legend>Планируемый срок проживания</legend>
+              <div class="duration">
+                <label>Лет
+                  <input id="years" type="number" inputmode="numeric" min="0" step="1" required>
+                </label>
+                <label>Месяцев
+                  <input id="months" type="number" inputmode="numeric" min="0" max="11" step="1" required>
+                </label>
+              </div>
+            </fieldset>
+            <label for="applicationGround">Основание обращения</label>
+            <input id="applicationGround" type="text" aria-describedby="ground-help">
+            <p class="help" id="ground-help">Необязательно. Укажите основание для получения ВНЖ, если оно известно.</p>
+
+            <label for="groundDate">Дата возникновения основания</label>
+            <input id="groundDate" type="date" aria-describedby="ground-date-help">
+            <p class="help" id="ground-date-help">Необязательно. По этой дате рассчитывается срок подготовки документов.</p>
+
+            <label for="documentsReadyDate">Дата готовности документов</label>
+            <input id="documentsReadyDate" type="date" aria-describedby="ready-help">
+            <p class="help" id="ready-help">Необязательно. По этой дате рассчитывается срок подачи заявления.</p>
+          </div>
+
+          <div id="permit" hidden>
+            <label for="permitIssueDate">Дата выдачи ВНЖ</label>
+            <input id="permitIssueDate" type="date" aria-describedby="issue-help">
+            <p class="help" id="issue-help">Необязательно. По этой дате рассчитывается срок ежегодного подтверждения проживания.</p>
+          </div>
+
+          <button type="submit">Сохранить анкету</button>
+        </fieldset>
+        <p id="form-status" role="status"></p>
+        <p id="form-error" role="alert"></p>
+      </form>
+    </section>
+
+    <section aria-labelledby="map-title">
+      <h2 id="map-title">Дорожная карта</h2>
+      <p id="map-status" role="status">Сохраните анкету, чтобы сформировать персональный план действий</p>
+      <button id="generate" type="button" disabled>Сформировать дорожную карту</button>
+      <p id="map-error" role="alert"></p>
+      <div id="result" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer>Расчёты выполнены по упрощённой учебной модели и носят информационный характер</footer>
+</body>
+</html>
